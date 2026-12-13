@@ -284,9 +284,14 @@ fn capture_region(region: ScreenRegion, capture_cursor: bool) -> Result<RgbaImag
         .ok_or_else(|| "Could not allocate the captured image.".to_owned())
 }
 
-#[cfg(not(target_os = "windows"))]
+#[cfg(target_os = "linux")]
+fn capture_region(region: ScreenRegion, capture_cursor: bool) -> Result<RgbaImage, String> {
+    crate::x11::capture_region(region, capture_cursor)
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
 fn capture_region(_region: ScreenRegion, _capture_cursor: bool) -> Result<RgbaImage, String> {
-    Err("Screen capture is only implemented on Windows.".to_owned())
+    Err("Screen capture is only implemented on Windows and X11 Linux.".to_owned())
 }
 
 #[cfg(target_os = "windows")]
