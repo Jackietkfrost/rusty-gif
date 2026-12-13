@@ -1,0 +1,13 @@
+/target
+*.exe
+*.pdb
+*.d
+*.gif
+*.gifcam
+*.log
+*.tmp
+.opencode/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

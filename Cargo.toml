@@ -1,0 +1,18 @@
+[package]
+name = "rusty-gif"
+version = "0.1.0"
+edition = "2024"
+description = "A small Rust screen recorder that captures a region of the screen as a GIF"
+license-file = "LICENSE"
+
+[dependencies]
+anyhow = "1"
+gif = "0.14"
+image = { version = "0.25", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
